@@ -2,13 +2,11 @@
 
 Symptom: Returned status code 500 when a device failed instead of returning status code 503
 
-Cause:   
+Cause: Misconfiguration in linkwatch.py file, the file is configured to return 500 in status\_code when it should've been configured with return 503
 
-Misconfiguration in linkwatch.py file
+Fix:
 
-Fix:     
-
-In linkwatch.py, under def status\_code(summary): 
+In linkwatch.py, under def status\_code(summary):
 
 change: if summary\["down"]:
 
@@ -17,6 +15,24 @@ change: if summary\["down"]:
 to:   if summary\["down"]:
 
 &#x20;       return 503
+
+Prevent: Run the test on every push or pull
+
+
+
+\## Fault 2: Server did not only accepted a local host
+
+Symptom: The server only accepted the host 127.0.0.1 and not everyone
+
+Cause: Misconfiguration in server.py, 127.0.0.1 is the standard IPv4 loopback address so the server only accepted the connection from the localhost
+
+Fix:     
+
+In server.py, near the top of the file:
+
+change: HOST = "127.0.0.1"
+
+to: HOST = "0.0.0.0"
 
 Prevent: Run the test on every push or pull
 
