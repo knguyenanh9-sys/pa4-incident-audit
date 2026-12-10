@@ -18,6 +18,8 @@ to:   if summary\["down"]:
 
 Prevent: Run the test on every push or pull
 
+\------------------------------------------------------------------------------------------------------------
+
 
 
 \## Fault 2: Server did not only accepted a local host
@@ -36,6 +38,8 @@ to: HOST = "0.0.0.0"
 
 Prevent: Run the test on every push or pull
 
+\------------------------------------------------------------------------------------------------------------
+
 
 
 \## Fault 3: Incorrect return in /health
@@ -52,6 +56,8 @@ to: return 200, json.dumps({"status": "ok", "seed": linkwatch.SEED})
 
 Prevent: Make a set rule for the return code so that the team don't write code that don't work with each other
 
+\-----------------------------------------------------------------------------------------------------------
+
 
 
 \## Fault 4: Compose pointing to a non-existing folder
@@ -64,6 +70,8 @@ Fix: Change "context: ./app" to "context: ."
 
 Prevent: Check where the dockerfile is before writing the compose file
 
+\----------------------------------------------------------------------------------------------------------
+
 
 
 \## Fault 5: links.log not copied into the docker image
@@ -75,6 +83,30 @@ Cause: Missing the second COPY line to copy the links.log file into the image
 Fix: Add the line "COPY data/ ./data/" under the first COPY line
 
 Prevent: Start the image build and request a summary, if the response is an error then the missing file is caught
+
+\------------------------------------------------------------------------------------------------------------
+
+
+
+\## Fault 6: In ci.yml, matrix.python-version is defined but matrix.python is not define
+
+Symptom: In the ci.yml file, strategy -> matrix defined "matrix.python-version" but later the code calls for "matrix.python", missing the -version
+
+Cause: Missing the -version in the "with" block
+
+Fix: 
+
+change  with:
+
+&#x20;         python-version: ${{ matrix.python }}
+
+to	  with:
+
+&#x20;         python-version: ${{ matrix.python-version }}
+
+Prevent: Add a step like python --version to check the version of python it has
+
+
 
 
 
