@@ -94,7 +94,7 @@ Symptom: In the ci.yml file, strategy -> matrix defined "matrix.python-version" 
 
 Cause: Missing the -version in the "with" block
 
-Fix: 
+Fix:
 
 change  with:
 
@@ -106,7 +106,17 @@ to	  with:
 
 Prevent: Add a step like python --version to check the version of python it has
 
+\----------------------------------------------------------------------------------------------------------
 
 
 
+\## Fault 7: Jenkinsfile has no agent to run
+
+Symptom: Jenkinsfile has "agent none" at the top of the file so the install, test and build image stages does not have an agent which would cause it to fail
+
+Cause: "agent none" was configure in the Jenkinsfile 
+
+Fix: change "agent none" to "agent any"
+
+Prevent: Run the pipeline in a test before merging, this would fail if it was ran so the team would know something was wrong
 
