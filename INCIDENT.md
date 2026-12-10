@@ -26,7 +26,7 @@ Symptom: The server only accepted the host 127.0.0.1 and not everyone
 
 Cause: Misconfiguration in server.py, 127.0.0.1 is the standard IPv4 loopback address so the server only accepted the connection from the localhost
 
-Fix:     
+Fix:
 
 In server.py, near the top of the file:
 
@@ -35,4 +35,20 @@ change: HOST = "127.0.0.1"
 to: HOST = "0.0.0.0"
 
 Prevent: Run the test on every push or pull
+
+
+
+\## Fault 3: Incorrect return in /health
+
+Symptom: The config returned "up" instead of "ok" like the test wanted
+
+Cause: Misconfiguration in server.py file, under def handle, if path == /health; the config return "up"
+
+Fix:     
+
+change: return 200, json.dumps({"status": "up", "seed": linkwatch.SEED})
+
+to: return 200, json.dumps({"status": "ok", "seed": linkwatch.SEED})
+
+Prevent: Make a set rule for the return code so that the team don't write code that don't work with each other
 
