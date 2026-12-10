@@ -44,11 +44,25 @@ Symptom: The config returned "up" instead of "ok" like the test wanted
 
 Cause: Misconfiguration in server.py file, under def handle, if path == /health; the config return "up"
 
-Fix:     
+Fix:
 
 change: return 200, json.dumps({"status": "up", "seed": linkwatch.SEED})
 
 to: return 200, json.dumps({"status": "ok", "seed": linkwatch.SEED})
 
 Prevent: Make a set rule for the return code so that the team don't write code that don't work with each other
+
+
+
+\## Fault 4: Compose pointing to a non-existing folder
+
+Symptom: compose.yaml set the build context to the app folder that does not exist so docker compose build would fail
+
+Cause: The build context in the file pointed to a folder that does not exist
+
+Fix: Change "context: ./app" to "context: ."
+
+Prevent: Check where the dockerfile is before writing the compose file
+
+
 
