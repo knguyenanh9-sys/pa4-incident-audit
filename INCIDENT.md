@@ -66,3 +66,15 @@ Prevent: Check where the dockerfile is before writing the compose file
 
 
 
+\## Fault 5: links.log not copied into the docker image
+
+Symptom: The COPY line in the file only copied 2 files: linkwatch and server but in compose.yaml the data file point to /app/data/links.logs
+
+Cause: Missing the second COPY line to copy the links.log file into the image
+
+Fix: Add the line "COPY data/ ./data/" under the first COPY line
+
+Prevent: Start the image build and request a summary, if the response is an error then the missing file is caught
+
+
+
