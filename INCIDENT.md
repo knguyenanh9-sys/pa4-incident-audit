@@ -114,9 +114,25 @@ Prevent: Add a step like python --version to check the version of python it has
 
 Symptom: Jenkinsfile has "agent none" at the top of the file so the install, test and build image stages does not have an agent which would cause it to fail
 
-Cause: "agent none" was configure in the Jenkinsfile 
+Cause: "agent none" was configure in the Jenkinsfile
 
 Fix: change "agent none" to "agent any"
 
 Prevent: Run the pipeline in a test before merging, this would fail if it was ran so the team would know something was wrong
+
+\------------------------------------------------------------------------------------------------------------
+
+
+
+\## Fault 8: cache\_valid\_time cannot be text
+
+Symptom: In site.yml, in the Install Python task, cache\_valid\_time is listed as "one hour" but the apt module expected a number of seconds
+
+Cause: The apt module is expecting the cache\_valid\_time to have a number of seconds value but the file listed it as "one hour" which is a text and not a number
+
+Fix: Change "one hour" to 3600, 3600 is one hour but in seconds
+
+Prevent: Run the playbook in a test container, if a task fail then it is caught before deploying
+
+
 
